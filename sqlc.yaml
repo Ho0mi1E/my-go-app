@@ -1,0 +1,11 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    schema: "db/migration"   # Папка, где лежат ваши .sql файлы с CREATE TABLE
+    queries: "db/query"       # Папка, где лежат ваши .sql файлы с запросами (SELECT, INSERT...)
+    gen:
+      go:
+        package: "db"         # Имя сгенерированного пакета в Go
+        out: "db/sqlc"        # Папка, куда sqlc положит сгенерированный .go код
+        sql_package: "pgx/v5" # Использование прямого драйвера pgx v5
+        emit_json_tags: true  # Автоматическое добавление json:"..." тегов к структурамx

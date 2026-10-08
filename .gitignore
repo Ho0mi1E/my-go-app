@@ -1,0 +1,18 @@
+# Binary outputs
+/*.exe
+/*.exe~
+/*.dll
+/*.so
+/*.dylib
+/bin/
+
+# Main build binaries (замените app-name на имя вашего бинарника, если строили)
+/app-name
+
+# Test binaries
+*.test
+
+# IDE & OS specific
+.idea/
+.vscode/
+.DS_Store
