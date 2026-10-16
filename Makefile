@@ -1,5 +1,5 @@
 postgres:
-	docker run --name postgresLAT -p 5432:5432 -e POSTGRES_USER=root  -e POSTGRES_PASSWORD=secret -d postgres:latest
+	docker run --name postgresLAT --network bank-network -p 5432:5432 -e POSTGRES_USER=root  -e POSTGRES_PASSWORD=secret -d postgres:latest
 createdb:
 	docker exec -it postgresLAT createdb --username=root --owner=root simple_bank
 dropdb:
