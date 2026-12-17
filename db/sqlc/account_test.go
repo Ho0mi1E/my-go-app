@@ -11,8 +11,9 @@ import (
 )
 
 func createRandomAccount(t *testing.T) Account {
+	user := createRandomUser(t)
 	arg := CreateAccountParams{
-		Owner:    util.RandomOwner(),
+		Owner:    user.Username,
 		Balance:  util.RandomMoney(),
 		Currency: util.RandomCurrency(),
 	}
@@ -65,9 +66,10 @@ func TestUpdateGetAccount(t *testing.T) {
 }
 
 func TestDeleteGetAccount(t *testing.T) {
+
 	account := createRandomAccount(t)
 
-	err := testQueries.DeleteAccount(context.Background(), account.ID)
+	_, err := testQueries.DeleteAccount(context.Background(), account.ID)
 	require.NoError(t, err)
 
 	account2, err := testQueries.GetAccount(context.Background(), account.ID)
@@ -77,20 +79,23 @@ func TestDeleteGetAccount(t *testing.T) {
 }
 
 func TestListGetAccounts(t *testing.T) {
+	var lastAccount Account
 	for range 10 {
-		createRandomAccount(t)
+		lastAccount = createRandomAccount(t)
 	}
 
 	arg := ListAccountsParams{
+		Owner:  lastAccount.Owner,
 		Limit:  5,
-		Offset: 5,
+		Offset: 0,
 	}
 
 	accounts, err := testQueries.ListAccounts(context.Background(), arg)
 	require.NoError(t, err)
-	require.Len(t, accounts, 5)
+	require.NotEmpty(t, accounts)
 
 	for _, a := range accounts {
 		require.NotEmpty(t, a)
+		require.Equal(t, lastAccount.Owner, a.Owner)
 	}
 }
