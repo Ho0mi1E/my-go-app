@@ -51,6 +51,7 @@ func (server *Server) setupRouter() {
 	router.GET("/users/:user_name", server.getUser)
 
 	router.POST("/users/login", server.loginUser)
+	router.POST("/tokens/renew_access", server.renewAcessToken)
 
 	server.router = router
 }

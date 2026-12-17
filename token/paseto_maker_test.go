@@ -19,11 +19,12 @@ func TestPasetoMaker(t *testing.T) {
 
 	expiredAt := issuedAt.Add(duration)
 
-	token, err := maker.CreateToken(username, duration)
+	token, paylaod, err := maker.CreateToken(username, duration)
 	require.NoError(t, err)
 	require.NotEmpty(t, token)
+	require.NotEmpty(t, paylaod)
 
-	paylaod, err := maker.VerifyToken(token)
+	paylaod, err = maker.VerifyToken(token)
 	require.NoError(t, err)
 	require.NotEmpty(t, paylaod)
 
@@ -37,9 +38,10 @@ func TestExpiredPasetoToken(t *testing.T) {
 	maker, err := NewPasetoMaker(util.RandomString(32))
 	require.NoError(t, err)
 
-	token, err := maker.CreateToken(util.RandomOwner(), -time.Minute)
+	token, payload, err := maker.CreateToken(util.RandomOwner(), -time.Minute)
 	require.NoError(t, err)
 	require.NotEmpty(t, token)
+	require.NotEmpty(t, payload)
 
 	paylaod, err := maker.VerifyToken(token)
 	require.Error(t, err)
